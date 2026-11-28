@@ -317,3 +317,27 @@ npm run build
 - 采集遵守目标站点 robots 与服务条款，控制频率，勿用于商业抓取。
 
 文档按步骤拆分在 `docs/`，第 8 步（挖掘与可视化）与第 9 步（部署验收）分别见 `docs/08-数据挖掘与可视化.md`、`docs/09-交付与验收清单.md`。
+
+---
+
+## 13. 版本管理与远程仓库
+
+- 本地仓库分支 `main`，远程为**私有**仓库：<https://github.com/Andy-shan/book-recommend>（默认分支 `main`）。
+- 换机器克隆（需先登录有权限的 GitHub 账号）：
+
+```powershell
+git clone https://github.com/Andy-shan/book-recommend.git
+cd book-recommend
+```
+
+- 日常提交与推送：
+
+```powershell
+git add -A
+git commit -m "feat: 说明本次改动"
+git push
+```
+
+- 本机访问 GitHub 需要代理：仓库里已设 `http.proxy=http://127.0.0.1:7897`（Clash Verge 的默认端口），推送前确认代理已启动。
+- 凭据由 Git Credential Manager 存入 Windows 凭据管理器，**没有**写进 `.git/config`；如需撤销授权，到 GitHub 的 Settings → Applications 移除 “GitHub CLI”。
+- `.gitignore` 已排除 `.venv`、`node_modules`、`dist`、`db.sqlite3`、`.env`、`.vite` 等本地文件，数据库与密钥不会进仓库。
