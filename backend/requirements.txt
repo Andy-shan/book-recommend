@@ -1,0 +1,28 @@
+# 图书推荐系统 —— 后端依赖（版本全部锁定，Python 3.12 / Django 4.2 LTS）
+# 安装：pip install -r requirements.txt
+
+# ---- 框架与 API ----
+Django==4.2.30
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+drf-spectacular==0.27.2
+
+# ---- 跨域 / 环境变量 / 过滤 ----
+django-cors-headers==4.4.0
+django-environ==0.11.2
+django-filter==24.2
+
+# ---- 缓存与异步 ----
+django-redis==5.4.0
+redis==5.0.8
+celery==5.4.0
+
+# ---- 数据库驱动（默认 SQLite，切换 PostgreSQL 时需要）----
+psycopg2-binary==2.9.9
+
+# ---- 推荐算法 ----
+numpy==1.26.4
+
+# ---- 测试 ----
+pytest==8.3.2
+pytest-django==4.8.0

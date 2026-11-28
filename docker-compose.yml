@@ -1,0 +1,60 @@
+# 图书推荐系统 · 本地依赖服务（PostgreSQL 14 + Redis 7）
+#
+# 用法：
+#   docker compose up -d          # 起两个容器
+#   docker compose ps             # 看健康状态（healthy 才算就绪）
+#   docker compose logs -f redis  # 看日志
+#   docker compose down           # 停止（数据保留在命名卷里）
+#   docker compose down -v        # 连同数据一起删（谨慎）
+#
+# 切到 PG + 真 Redis，只改 backend/.env 三行：
+#   DATABASE_URL=postgres://bookrec:bookrec_dev_pwd@127.0.0.1:5432/bookrec
+#   CACHE_BACKEND=redis
+#   REDIS_URL=redis://127.0.0.1:6379/0
+# 然后 `python manage.py migrate`（PG 是空库，需要重新迁移 + seed）。
+
+name: book-recommend
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: bookrec-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bookrec
+      POSTGRES_USER: bookrec
+      POSTGRES_PASSWORD: bookrec_dev_pwd
+      TZ: Asia/Shanghai
+      PGTZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookrec -d bookrec"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    container_name: bookrec-redis
+    restart: unless-stopped
+    # appendonly 持久化推荐结果与缓存；生产环境按需加 requirepass
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: bookrec-pgdata
+  redisdata:
+    name: bookrec-redisdata

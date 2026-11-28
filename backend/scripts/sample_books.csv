@@ -1,0 +1,14 @@
+title,author,isbn,cover_url,description,category,tags,rating,rating_count,external_id
+"Introduction to Algorithms, 3rd Edition","Thomas H. Cormen; Charles E. Leiserson; Ronald L. Rivest","9780262033848","https://covers.openlibrary.org/b/isbn/9780262033848-M.jpg","算法领域的经典教材，系统覆盖面广，适合作为数据结构与算法课程的主参考书。",计算机,"算法;教材;经典",9.4,58,sample-01
+Clean Code,"Robert C. Martin","9780132350884","","以大量正反例讲命名、函数、注释与测试，强调可维护性。",计算机,"编程;实战;经典",9.1,42,sample-02
+The C Programming Language,"Brian W. Kernighan; Dennis M. Ritchie","9780131103627","","C 语言的原典，篇幅精简、示例密实，适合边读边写。",计算机,"编程;经典;教材",9.5,36,sample-03
+The Pragmatic Programmer,"Andrew Hunt; David Thomas","9780201616224","","讲工程习惯与方法论，从代码之外的视角谈职业成长。",计算机,"实战;通识;进阶",9.0,28,sample-04
+Domain-Driven Design,"Eric Evans","9780321125217","","以领域模型驱动复杂业务系统设计，DDD 的奠基之作。",计算机,"架构;进阶;理论",8.8,21,sample-05
+Head First Design Patterns,"Eric Freeman; Elisabeth Robson","9780596007126","","图解风格讲 23 种设计模式，插图多、上手快。",计算机,"图解;入门;案例",8.6,33,sample-06
+Fluent Python,"Luciano Ramalho","9781491950296","","深入 Python 数据模型、协议与并发，进阶必读。",计算机,"进阶;实战;程序语言",9.2,19,sample-07
+"深入理解计算机系统（原书第 3 版）","Randal E. Bryant; David R. O'Hallaron","9787111544937","","从程序员视角讲计算机系统，CSAPP 的经典中文版。",计算机,"教材;进阶;译著",9.6,61,sample-08
+"思考，快与慢","Daniel Kahneman","","","讲直觉与理性两套思维系统，行为经济学的普及读物。",心理学,"认知;行为;畅销",8.3,47,sample-09
+人类简史,"Yuval Noah Harari","","","从认知革命讲到现代性，宏大叙事的历史通识。",历史,"通识;畅销;文明",9.1,55,sample-10
+艺术的故事,"E. H. Gombrich","","","西方艺术史的入门经典，图文并茂、脉络清晰。",艺术,"通识;经典;美学",9.4,39,sample-11
+"ＣＬＥＡＮ　ＡＲＣＨＩＴＥＣＴＵＲＥ","Robert C. Martin","978-0-13-235088-4","","全角字符与带连字符的 ISBN：用于演示清洗与去重（与第 2 行重复）。",计算机,"架构;进阶",8.7,15,sample-12
+,"","9787302512722","","没有书名、ISBN 校验位也不对：用于演示无效数据如何被拦下。",,"",0,0,sample-13
