@@ -4,10 +4,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .coverage
-
-# 后端本地环境与产物（不进仓库）
+.venv/
 backend/.venv/
 backend/db.sqlite3
+*.sqlite3
 backend/.env
 backend/media/
 backend/staticfiles/
